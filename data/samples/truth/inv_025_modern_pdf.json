@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "KOS/26/1175",
+  "invoice_date": "2026-03-04",
+  "due_date": "2026-03-19",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "line_items": [
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 5,
+      "unit_price": 280.0,
+      "amount": 1400
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 2,
+      "unit_price": 2500.0,
+      "amount": 5000
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 1,
+      "unit_price": 4200.0,
+      "amount": 4200
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 3,
+      "unit_price": 1800.0,
+      "amount": 5400
+    }
+  ],
+  "subtotal": 16000,
+  "tax_amount": 800.0,
+  "total": 16750.0,
+  "_expected_status": "needs_review",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "INV-2026-1056",
+  "invoice_date": "2026-01-03",
+  "due_date": "2026-02-17",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 10,
+      "unit_price": 1800.0,
+      "amount": 18000
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 10,
+      "unit_price": 4200.0,
+      "amount": 42000
+    }
+  ],
+  "subtotal": 60000,
+  "tax_amount": 3000.0,
+  "total": 63000.0,
+  "_expected_status": "auto_approved",
+  "_layout": "classic",
+  "_kind": "pdf"
+}

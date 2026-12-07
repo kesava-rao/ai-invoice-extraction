@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "A-1203",
+  "invoice_date": "2026-05-15",
+  "due_date": "2026-06-14",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "On-site support visit",
+      "quantity": 3,
+      "unit_price": 2500.0,
+      "amount": 7500
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 1,
+      "unit_price": 4200.0,
+      "amount": 4200
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 5,
+      "unit_price": 60000.0,
+      "amount": 300000
+    }
+  ],
+  "subtotal": 311700,
+  "tax_amount": 15585.0,
+  "total": 327285.0,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

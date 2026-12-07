@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "KOS/26/1189",
+  "invoice_date": "2026-02-24",
+  "due_date": "2026-03-26",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 5,
+      "unit_price": 320.0,
+      "amount": 1600
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3,
+      "unit_price": 15999.0,
+      "amount": 47997
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 3,
+      "unit_price": 4200.0,
+      "amount": 12600
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 10,
+      "unit_price": 1800.0,
+      "amount": 18000
+    }
+  ],
+  "subtotal": 80197,
+  "tax_amount": 4009.85,
+  "total": 84206.85,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "pdf"
+}

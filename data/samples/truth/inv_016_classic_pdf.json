@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "INV-2026-1112",
+  "invoice_date": "2026-06-29",
+  "due_date": "2026-07-14",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Packing and transport",
+      "quantity": 2,
+      "unit_price": 4200.0,
+      "amount": 8400
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    }
+  ],
+  "subtotal": 68400,
+  "tax_amount": 3420.0,
+  "total": 71820.0,
+  "_expected_status": "auto_approved",
+  "_layout": "classic",
+  "_kind": "pdf"
+}

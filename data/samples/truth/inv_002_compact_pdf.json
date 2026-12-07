@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Deccan Cloud Services LLP",
+  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "invoice_number": "BL1014",
+  "invoice_date": "2026-10-16",
+  "due_date": "2026-11-15",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "amount": 1350
+    }
+  ],
+  "subtotal": 1350,
+  "tax_amount": 162.0,
+  "total": 1512.0,
+  "_expected_status": "auto_approved",
+  "_layout": "compact",
+  "_kind": "pdf"
+}

@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
+  "invoice_number": "BL1154",
+  "invoice_date": "2026-09-21",
+  "due_date": "2026-10-06",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "On-site support visit",
+      "quantity": 10,
+      "unit_price": 2500.0,
+      "amount": 25000
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 1,
+      "unit_price": 1800.0,
+      "amount": 1800
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 10,
+      "unit_price": 12500.0,
+      "amount": 125000
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    }
+  ],
+  "subtotal": 211800,
+  "tax_amount": 25416.0,
+  "total": 237216.0,
+  "_expected_status": "auto_approved",
+  "_layout": "compact",
+  "_kind": "pdf"
+}

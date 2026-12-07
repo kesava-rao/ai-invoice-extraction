@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "A-1252",
+  "invoice_date": "2026-05-18",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "line_items": [
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 2,
+      "unit_price": 12500.0,
+      "amount": 25000
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 5,
+      "unit_price": 60000.0,
+      "amount": 300000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 10,
+      "unit_price": 3450.0,
+      "amount": 34500
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 2,
+      "unit_price": 450.0,
+      "amount": 900
+    }
+  ],
+  "subtotal": 360400,
+  "tax_amount": 64872.0,
+  "total": 425272.0,
+  "_expected_status": "auto_approved",
+  "_layout": "classic",
+  "_kind": "scan_png"
+}

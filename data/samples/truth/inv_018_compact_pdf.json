@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "KOS/26/1126",
+  "invoice_date": "2026-10-26",
+  "due_date": "2026-12-10",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "line_items": [
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 1,
+      "unit_price": 1800.0,
+      "amount": 1800
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 25,
+      "unit_price": 4200.0,
+      "amount": 105000
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 2,
+      "unit_price": 8900.0,
+      "amount": 17800
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 1,
+      "unit_price": 320.0,
+      "amount": 320
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 2,
+      "unit_price": 450.0,
+      "amount": 900
+    }
+  ],
+  "subtotal": 125820,
+  "tax_amount": 6291.0,
+  "total": 132111.0,
+  "_expected_status": "auto_approved",
+  "_layout": "compact",
+  "_kind": "pdf"
+}

@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "A-1259",
+  "invoice_date": "2026-03-23",
+  "due_date": "2026-04-22",
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 25,
+      "unit_price": 15999.0,
+      "amount": 399975
+    }
+  ],
+  "subtotal": 399975,
+  "tax_amount": 47997.0,
+  "total": 447972.0,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

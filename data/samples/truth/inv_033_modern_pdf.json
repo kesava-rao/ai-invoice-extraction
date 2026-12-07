@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Deccan Cloud Services LLP",
+  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "invoice_number": "INV-2026-1231",
+  "invoice_date": "2026-09-27",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "line_items": [
+    {
+      "description": "Security audit service",
+      "quantity": 25,
+      "unit_price": 60000.0,
+      "amount": 1500000
+    }
+  ],
+  "subtotal": 1500000,
+  "tax_amount": 180000.0,
+  "total": 1680000.0,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

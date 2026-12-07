@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "A-1266",
+  "invoice_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "currency": "USD",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "On-site support visit",
+      "quantity": 3,
+      "unit_price": 29.41,
+      "amount": 88.23
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 1,
+      "unit_price": 21.18,
+      "amount": 21.18
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 5,
+      "unit_price": 40.59,
+      "amount": 202.95
+    }
+  ],
+  "subtotal": 312.36,
+  "tax_amount": 0.0,
+  "total": 312.36,
+  "_expected_status": "auto_approved",
+  "_layout": "compact",
+  "_kind": "pdf"
+}

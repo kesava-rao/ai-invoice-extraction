@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "KOS/26/1105",
+  "invoice_date": "2026-04-02",
+  "due_date": "2026-05-17",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 25,
+      "unit_price": 320.0,
+      "amount": 8000
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 12,
+      "unit_price": 2500.0,
+      "amount": 30000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 2,
+      "unit_price": 1800.0,
+      "amount": 3600
+    }
+  ],
+  "subtotal": 45050,
+  "tax_amount": 2252.5,
+  "total": 47302.5,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "pdf"
+}

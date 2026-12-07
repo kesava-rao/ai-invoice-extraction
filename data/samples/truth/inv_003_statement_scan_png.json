@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Saraswati Printing Works",
+  "vendor_gstin": "27ABCPS3388R1Z9",
+  "invoice_number": "BL1021",
+  "invoice_date": "2026-05-05",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 5,
+      "unit_price": 450.0,
+      "amount": 2250
+    }
+  ],
+  "subtotal": 2250,
+  "tax_amount": 405.0,
+  "total": 2655.0,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "scan_png"
+}

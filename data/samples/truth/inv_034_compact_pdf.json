@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "A-1238",
+  "invoice_date": "2026-09-10",
+  "due_date": "2026-09-25",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "line_items": [
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 1,
+      "unit_price": 15999.0,
+      "amount": 15999
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 2,
+      "unit_price": 45000.0,
+      "amount": 90000
+    },
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 10,
+      "unit_price": 280.0,
+      "amount": 2800
+    }
+  ],
+  "subtotal": 119149,
+  "tax_amount": 14297.88,
+  "total": 133446.88,
+  "_expected_status": "auto_approved",
+  "_layout": "compact",
+  "_kind": "pdf"
+}

@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Northwind Hardware Traders",
+  "vendor_gstin": "07AAGFN5512H1Z4",
+  "invoice_number": "A-1091",
+  "invoice_date": "2026-04-13",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 25,
+      "unit_price": 15999.0,
+      "amount": 399975
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 5,
+      "unit_price": 2500.0,
+      "amount": 12500
+    },
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 3,
+      "unit_price": 280.0,
+      "amount": 840
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 10,
+      "unit_price": 450.0,
+      "amount": 4500
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 25,
+      "unit_price": 45000.0,
+      "amount": 1125000
+    }
+  ],
+  "subtotal": 1542815,
+  "tax_amount": 277706.7,
+  "total": 1820521.7,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

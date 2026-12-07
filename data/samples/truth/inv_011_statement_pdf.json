@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Deccan Cloud Services LLP",
+  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "invoice_number": "KOS/26/1077",
+  "invoice_date": "2026-09-07",
+  "due_date": "2026-09-22",
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2,
+      "unit_price": 15999.0,
+      "amount": 31998
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 10,
+      "unit_price": 45000.0,
+      "amount": 450000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 5,
+      "unit_price": 3450.0,
+      "amount": 17250
+    }
+  ],
+  "subtotal": 559248,
+  "tax_amount": 67109.76,
+  "total": 626357.76,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "pdf"
+}

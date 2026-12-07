@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Deccan Cloud Services LLP",
+  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "invoice_number": "INV-2026-1245",
+  "invoice_date": "2026-04-22",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "line_items": [
+    {
+      "description": "Annual software licence",
+      "quantity": 25,
+      "unit_price": 45000.0,
+      "amount": 1125000
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 25,
+      "unit_price": 4200.0,
+      "amount": 105000
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3,
+      "unit_price": 15999.0,
+      "amount": 47997
+    }
+  ],
+  "subtotal": 1337997,
+  "tax_amount": 160559.64,
+  "total": 1498556.64,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "pdf"
+}

@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "BL1035",
+  "invoice_date": "2026-08-31",
+  "due_date": "2026-09-30",
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "line_items": [
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 5,
+      "unit_price": 280.0,
+      "amount": 1400
+    }
+  ],
+  "subtotal": 1400,
+  "tax_amount": 252.0,
+  "total": 1652.0,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}

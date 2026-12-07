@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
+  "invoice_number": "INV-2026-1168",
+  "invoice_date": "2026-03-18",
+  "due_date": "2026-04-17",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "line_items": [
+    {
+      "description": "Packing and transport",
+      "quantity": 5,
+      "unit_price": 4200.0,
+      "amount": 21000
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 1,
+      "unit_price": 450.0,
+      "amount": 450
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2,
+      "unit_price": 15999.0,
+      "amount": 31998
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 12,
+      "unit_price": 2500.0,
+      "amount": 30000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    }
+  ],
+  "subtotal": 86898,
+  "tax_amount": 10427.76,
+  "total": 97325.76,
+  "_expected_status": "auto_approved",
+  "_layout": "classic",
+  "_kind": "pdf"
+}

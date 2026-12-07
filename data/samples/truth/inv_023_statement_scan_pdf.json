@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Deccan Cloud Services LLP",
+  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "invoice_number": "KOS/26/1161",
+  "invoice_date": "2026-02-27",
+  "due_date": "2026-03-14",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "line_items": [
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 5,
+      "unit_price": 3450.0,
+      "amount": 17250
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 5,
+      "unit_price": 60000.0,
+      "amount": 300000
+    }
+  ],
+  "subtotal": 317250,
+  "tax_amount": 15862.5,
+  "total": 333112.5,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "scan_pdf"
+}

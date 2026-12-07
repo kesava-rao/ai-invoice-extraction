@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
+  "invoice_number": "KOS/26/1217",
+  "invoice_date": "2026-06-16",
+  "due_date": "2026-07-01",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1,
+      "unit_price": 8900.0,
+      "amount": 8900
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 12,
+      "unit_price": 45000.0,
+      "amount": 540000
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 2,
+      "unit_price": 450.0,
+      "amount": 900
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    }
+  ],
+  "subtotal": 609800,
+  "tax_amount": 109764.0,
+  "total": 719564.0,
+  "_expected_status": "auto_approved",
+  "_layout": "statement",
+  "_kind": "scan_png"
+}

@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "KOS/26/1007",
+  "invoice_date": "2026-10-23",
+  "due_date": "2026-12-07",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "line_items": [
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 5,
+      "unit_price": 1800.0,
+      "amount": 9000
+    },
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 12,
+      "unit_price": 280.0,
+      "amount": 3360
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 2,
+      "unit_price": 12500.0,
+      "amount": 25000
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 1,
+      "unit_price": 320.0,
+      "amount": 320
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 5,
+      "unit_price": 8900.0,
+      "amount": 44500
+    }
+  ],
+  "subtotal": 82180,
+  "tax_amount": 14792.4,
+  "total": 96972.4,
+  "_expected_status": "auto_approved",
+  "_layout": "modern",
+  "_kind": "pdf"
+}
