@@ -1,0 +1,51 @@
+{
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "BL1056",
+  "invoice_date": "2026-03-06",
+  "due_date": "2026-03-21",
+  "currency": "USD",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4124",
+  "line_items": [
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 12,
+      "unit_price": 5.29,
+      "amount": 63.48
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 12,
+      "unit_price": 3.76,
+      "amount": 45.12
+    },
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 12,
+      "unit_price": 3.29,
+      "amount": 39.48
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 1,
+      "unit_price": 188.22,
+      "amount": 188.22
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 25,
+      "unit_price": 21.18,
+      "amount": 529.5
+    }
+  ],
+  "subtotal": 865.8,
+  "tax_amount": 0.0,
+  "total": 865.8,
+  "_expected_status": "needs_review",
+  "_planted": "duplicate",
+  "_layout": "statement",
+  "_kind": "pdf",
+  "_file": "inv_024_statement_pdf.pdf",
+  "_duplicate_of": 8
+}

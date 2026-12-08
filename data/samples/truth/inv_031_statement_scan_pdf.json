@@ -1,0 +1,50 @@
+{
+  "vendor_name": "Northwind Hardware Traders",
+  "vendor_gstin": "07AAGFN5512H1Z4",
+  "invoice_number": "KOS/26/1217",
+  "invoice_date": "2026-05-08",
+  "due_date": "2026-06-22",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4193",
+  "line_items": [
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 12,
+      "unit_price": 280.0,
+      "amount": 3360
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 12,
+      "unit_price": 45000.0,
+      "amount": 540000
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 1,
+      "unit_price": 320.0,
+      "amount": 320
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 5,
+      "unit_price": 8900.0,
+      "amount": 44500
+    }
+  ],
+  "subtotal": 591630,
+  "tax_amount": 70995.6,
+  "total": 662625.6,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "statement",
+  "_kind": "scan_pdf",
+  "_file": "inv_031_statement_scan_pdf.pdf"
+}

@@ -2,7 +2,7 @@
   {
     "file": "inv_000_classic_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -13,6 +13,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -20,13 +21,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_001_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -37,6 +40,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -44,13 +48,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_002_compact_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -61,6 +67,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -68,13 +75,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_003_statement_scan_png.png",
-    "kind": "scan",
-    "layout": "statement",
+    "file": "inv_003_statement_pdf.pdf",
+    "kind": "digital, new layout",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -85,6 +94,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -92,17 +102,19 @@
     "lines_ok": false,
     "correct": false,
     "issues": [
-      "BaselineFailed: no text layer (scanned document)"
+      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_004_classic_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
-    "status": "auto_approved",
-    "expected": "auto_approved",
+    "planted": "over_po",
+    "status": "needs_review",
+    "expected": "needs_review",
     "fields": {
       "vendor_name": true,
       "vendor_gstin": true,
@@ -111,20 +123,54 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
     },
     "lines_ok": true,
     "correct": true,
-    "issues": [],
+    "issues": [
+      "PO PO-26-4112 approved 1548.99; with this invoice 1885.85 would be billed (336.86 over)"
+    ],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_005_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": "over_po",
+    "status": "needs_review",
+    "expected": "needs_review",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [
+      "PO PO-26-4115 approved 883360.02; with this invoice 959162.40 would be billed (75802.38 over)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  {
+    "file": "inv_006_compact_pdf.pdf",
+    "kind": "digital, known layout",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -135,6 +181,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -142,15 +189,17 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_006_compact_scan_png.png",
-    "kind": "scan",
-    "layout": "compact",
+    "file": "inv_007_statement_pdf.pdf",
+    "kind": "digital, new layout",
+    "planted": "unknown_po",
     "status": "failed",
-    "expected": "auto_approved",
+    "expected": "needs_review",
     "fields": {
       "vendor_name": false,
       "vendor_gstin": false,
@@ -159,6 +208,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -166,41 +216,17 @@
     "lines_ok": false,
     "correct": false,
     "issues": [
-      "BaselineFailed: no text layer (scanned document)"
+      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_007_statement_scan_pdf.pdf",
-    "kind": "scan",
-    "layout": "statement",
-    "status": "failed",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: no text layer (scanned document)"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_008_classic_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -211,6 +237,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -218,39 +245,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_009_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
-    "status": "needs_review",
-    "expected": "needs_review",
-    "fields": {
-      "vendor_name": true,
-      "vendor_gstin": true,
-      "invoice_number": true,
-      "invoice_date": true,
-      "due_date": true,
-      "currency": true,
-      "bill_to": true,
-      "subtotal": true,
-      "tax_amount": true,
-      "total": true
-    },
-    "lines_ok": true,
-    "correct": true,
-    "issues": [
-      "subtotal 12500.00 + tax 625.00 = 13125.00 but total is 14125.00"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_010_compact_pdf.pdf",
-    "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -261,6 +264,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -268,41 +272,17 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_011_statement_pdf.pdf",
-    "kind": "digital, new layout",
-    "layout": "statement",
-    "status": "failed",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_012_classic_scan_pdf.pdf",
+    "file": "inv_010_compact_scan_pdf.pdf",
     "kind": "scan",
-    "layout": "classic",
+    "planted": "vendor_arithmetic",
     "status": "failed",
-    "expected": "auto_approved",
+    "expected": "needs_review",
     "fields": {
       "vendor_name": false,
       "vendor_gstin": false,
@@ -311,6 +291,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -320,13 +301,71 @@
     "issues": [
       "BaselineFailed: no text layer (scanned document)"
     ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_011_statement_pdf.pdf",
+    "kind": "digital, new layout",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_012_classic_pdf.pdf",
+    "kind": "digital, known layout",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_013_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -337,6 +376,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -344,13 +384,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_014_compact_scan_pdf.pdf",
+    "file": "inv_014_compact_scan_png.png",
     "kind": "scan",
-    "layout": "compact",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -361,6 +403,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -370,13 +413,15 @@
     "issues": [
       "BaselineFailed: no text layer (scanned document)"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_015_statement_pdf.pdf",
     "kind": "digital, new layout",
-    "layout": "statement",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -387,6 +432,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -396,13 +442,15 @@
     "issues": [
       "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_016_classic_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -413,6 +461,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -420,13 +469,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_017_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -437,6 +488,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -444,13 +496,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_018_compact_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -461,6 +515,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -468,13 +523,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_019_statement_pdf.pdf",
     "kind": "digital, new layout",
-    "layout": "statement",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -485,6 +542,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -494,65 +552,15 @@
     "issues": [
       "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
-    "file": "inv_020_classic_scan_pdf.pdf",
-    "kind": "scan",
-    "layout": "classic",
-    "status": "failed",
-    "expected": "needs_review",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: no text layer (scanned document)"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_021_modern_scan_pdf.pdf",
-    "kind": "scan",
-    "layout": "modern",
-    "status": "failed",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: no text layer (scanned document)"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_022_compact_pdf.pdf",
+    "file": "inv_020_classic_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -563,6 +571,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -570,63 +579,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_023_statement_scan_pdf.pdf",
-    "kind": "scan",
-    "layout": "statement",
-    "status": "failed",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: no text layer (scanned document)"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_024_classic_pdf.pdf",
+    "file": "inv_021_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
-    "status": "auto_approved",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": true,
-      "vendor_gstin": true,
-      "invoice_number": true,
-      "invoice_date": true,
-      "due_date": true,
-      "currency": true,
-      "bill_to": true,
-      "subtotal": true,
-      "tax_amount": true,
-      "total": true
-    },
-    "lines_ok": true,
-    "correct": true,
-    "issues": [],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_025_modern_pdf.pdf",
-    "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": "vendor_arithmetic",
     "status": "needs_review",
     "expected": "needs_review",
     "fields": {
@@ -637,6 +598,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -644,15 +606,17 @@
     "lines_ok": true,
     "correct": true,
     "issues": [
-      "subtotal 16000.00 + tax 800.00 = 16800.00 but total is 16750.00"
+      "subtotal 600640.00 + tax 72076.80 = 672716.80 but total is 672816.80"
     ],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_026_compact_pdf.pdf",
+    "file": "inv_022_compact_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -663,6 +627,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -670,13 +635,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_027_statement_pdf.pdf",
-    "kind": "digital, new layout",
-    "layout": "statement",
+    "file": "inv_023_statement_scan_pdf.pdf",
+    "kind": "scan",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -687,6 +654,36 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_024_statement_pdf.pdf",
+    "kind": "digital, new layout",
+    "planted": "duplicate",
+    "status": "failed",
+    "expected": "needs_review",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -696,13 +693,15 @@
     "issues": [
       "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
-    "file": "inv_028_classic_pdf.pdf",
+    "file": "inv_025_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "classic",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -713,6 +712,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -720,13 +720,102 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
+  },
+  {
+    "file": "inv_026_compact_scan_pdf.pdf",
+    "kind": "scan",
+    "planted": "vendor_arithmetic",
+    "status": "failed",
+    "expected": "needs_review",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_027_statement_pdf.pdf",
+    "kind": "digital, new layout",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_028_classic_scan_pdf.pdf",
+    "kind": "scan",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_029_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -737,6 +826,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -744,13 +834,42 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_030_compact_scan_pdf.pdf",
+    "file": "inv_030_compact_pdf.pdf",
+    "kind": "digital, known layout",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  {
+    "file": "inv_031_statement_scan_pdf.pdf",
     "kind": "scan",
-    "layout": "compact",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -761,6 +880,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -770,13 +890,15 @@
     "issues": [
       "BaselineFailed: no text layer (scanned document)"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
-    "file": "inv_031_statement_scan_png.png",
+    "file": "inv_032_classic_scan_png.png",
     "kind": "scan",
-    "layout": "statement",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -787,6 +909,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -796,39 +919,15 @@
     "issues": [
       "BaselineFailed: no text layer (scanned document)"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_032_classic_scan_pdf.pdf",
-    "kind": "scan",
-    "layout": "classic",
-    "status": "failed",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": false,
-      "vendor_gstin": false,
-      "invoice_number": false,
-      "invoice_date": false,
-      "due_date": false,
-      "currency": false,
-      "bill_to": false,
-      "subtotal": false,
-      "tax_amount": false,
-      "total": false
-    },
-    "lines_ok": false,
-    "correct": false,
-    "issues": [
-      "BaselineFailed: no text layer (scanned document)"
-    ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
     "file": "inv_033_modern_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "modern",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -839,6 +938,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -846,13 +946,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_034_compact_pdf.pdf",
     "kind": "digital, known layout",
-    "layout": "compact",
+    "planted": null,
     "status": "auto_approved",
     "expected": "auto_approved",
     "fields": {
@@ -863,6 +965,7 @@
       "due_date": true,
       "currency": true,
       "bill_to": true,
+      "po_number": true,
       "subtotal": true,
       "tax_amount": true,
       "total": true
@@ -870,13 +973,15 @@
     "lines_ok": true,
     "correct": true,
     "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
     "file": "inv_035_statement_pdf.pdf",
     "kind": "digital, new layout",
-    "layout": "statement",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -887,6 +992,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -896,13 +1002,42 @@
     "issues": [
       "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
     ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_036_classic_pdf.pdf",
+    "kind": "digital, known layout",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
   },
   {
-    "file": "inv_036_classic_scan_png.png",
+    "file": "inv_037_modern_scan_pdf.pdf",
     "kind": "scan",
-    "layout": "classic",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -913,6 +1048,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -922,61 +1058,15 @@
     "issues": [
       "BaselineFailed: no text layer (scanned document)"
     ],
-    "cost_usd": 0.0,
-    "seconds": 0.0
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   },
   {
-    "file": "inv_037_modern_pdf.pdf",
-    "kind": "digital, known layout",
-    "layout": "modern",
-    "status": "auto_approved",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": true,
-      "vendor_gstin": true,
-      "invoice_number": true,
-      "invoice_date": true,
-      "due_date": true,
-      "currency": true,
-      "bill_to": true,
-      "subtotal": true,
-      "tax_amount": true,
-      "total": true
-    },
-    "lines_ok": true,
-    "correct": true,
-    "issues": [],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_038_compact_pdf.pdf",
-    "kind": "digital, known layout",
-    "layout": "compact",
-    "status": "auto_approved",
-    "expected": "auto_approved",
-    "fields": {
-      "vendor_name": true,
-      "vendor_gstin": true,
-      "invoice_number": true,
-      "invoice_date": true,
-      "due_date": true,
-      "currency": true,
-      "bill_to": true,
-      "subtotal": true,
-      "tax_amount": true,
-      "total": true
-    },
-    "lines_ok": true,
-    "correct": true,
-    "issues": [],
-    "cost_usd": 0.0,
-    "seconds": 0.0
-  },
-  {
-    "file": "inv_039_statement_pdf.pdf",
-    "kind": "digital, new layout",
-    "layout": "statement",
+    "file": "inv_038_compact_scan_png.png",
+    "kind": "scan",
+    "planted": null,
     "status": "failed",
     "expected": "auto_approved",
     "fields": {
@@ -987,6 +1077,7 @@
       "due_date": false,
       "currency": false,
       "bill_to": false,
+      "po_number": false,
       "subtotal": false,
       "tax_amount": false,
       "total": false
@@ -994,9 +1085,264 @@
     "lines_ok": false,
     "correct": false,
     "issues": [
-      "BaselineFailed: could not find: invoice_number, invoice_date, subtotal, total"
+      "BaselineFailed: no text layer (scanned document)"
     ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_039_statement_scan_png.png",
+    "kind": "scan",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_040_classic_multipage_pdf.pdf",
+    "kind": "multi-page",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
     "cost_usd": 0.0,
     "seconds": 0.0
+  },
+  {
+    "file": "inv_041_classic_multipage_pdf.pdf",
+    "kind": "multi-page",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  {
+    "file": "inv_042_classic_multipage_pdf.pdf",
+    "kind": "multi-page",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  {
+    "file": "inv_043_classic_multipage_pdf.pdf",
+    "kind": "multi-page",
+    "planted": null,
+    "status": "auto_approved",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": true,
+      "vendor_gstin": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "due_date": true,
+      "currency": true,
+      "bill_to": true,
+      "po_number": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total": true
+    },
+    "lines_ok": true,
+    "correct": true,
+    "issues": [],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0.0,
+    "seconds": 0.0
+  },
+  {
+    "file": "inv_044_classic_photo_jpg.jpg",
+    "kind": "phone photo",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_045_modern_photo_jpg.jpg",
+    "kind": "phone photo",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_046_compact_photo_jpg.jpg",
+    "kind": "phone photo",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
+  },
+  {
+    "file": "inv_047_statement_photo_jpg.jpg",
+    "kind": "phone photo",
+    "planted": null,
+    "status": "failed",
+    "expected": "auto_approved",
+    "fields": {
+      "vendor_name": false,
+      "vendor_gstin": false,
+      "invoice_number": false,
+      "invoice_date": false,
+      "due_date": false,
+      "currency": false,
+      "bill_to": false,
+      "po_number": false,
+      "subtotal": false,
+      "tax_amount": false,
+      "total": false
+    },
+    "lines_ok": false,
+    "correct": false,
+    "issues": [
+      "BaselineFailed: no text layer (scanned document)"
+    ],
+    "notes": [],
+    "models": [],
+    "cost_usd": 0,
+    "seconds": 0
   }
 ]

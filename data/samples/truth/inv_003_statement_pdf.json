@@ -1,0 +1,50 @@
+{
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "BL1021",
+  "invoice_date": "2026-08-27",
+  "due_date": "2026-09-11",
+  "currency": "USD",
+  "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4109",
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3,
+      "unit_price": 188.22,
+      "amount": 564.66
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 1,
+      "unit_price": 29.41,
+      "amount": 29.41
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 5,
+      "unit_price": 529.41,
+      "amount": 2647.05
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 25,
+      "unit_price": 147.06,
+      "amount": 3676.5
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 10,
+      "unit_price": 104.71,
+      "amount": 1047.1
+    }
+  ],
+  "subtotal": 7964.72,
+  "tax_amount": 0.0,
+  "total": 7964.72,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "statement",
+  "_kind": "pdf",
+  "_file": "inv_003_statement_pdf.pdf"
+}

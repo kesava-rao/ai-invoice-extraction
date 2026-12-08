@@ -1,35 +1,44 @@
 {
-  "vendor_name": "Anand Logistics & Movers",
-  "vendor_gstin": "24AARFA1209C1Z1",
-  "invoice_number": "A-1028",
-  "invoice_date": "2026-03-26",
-  "due_date": "2026-05-10",
-  "currency": "INR",
-  "bill_to": "Sunrise Hospitals",
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "BL1028",
+  "invoice_date": "2026-03-19",
+  "due_date": "2026-04-03",
+  "currency": "USD",
+  "bill_to": "Orbit Retail Ltd",
+  "po_number": "PO-26-4112",
   "line_items": [
-    {
-      "description": "Ergonomic office chair",
-      "quantity": 1,
-      "unit_price": 8900.0,
-      "amount": 8900
-    },
-    {
-      "description": "Network switch 24-port",
-      "quantity": 1,
-      "unit_price": 15999.0,
-      "amount": 15999
-    },
     {
       "description": "Printed brochures (per 100)",
       "quantity": 10,
-      "unit_price": 1800.0,
-      "amount": 18000
+      "unit_price": 21.18,
+      "amount": 211.8
+    },
+    {
+      "description": "A4 copier paper (500 sheets)",
+      "quantity": 10,
+      "unit_price": 3.29,
+      "amount": 32.9
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 10,
+      "unit_price": 40.59,
+      "amount": 405.9
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 25,
+      "unit_price": 49.41,
+      "amount": 1235.25
     }
   ],
-  "subtotal": 42899,
-  "tax_amount": 5147.88,
-  "total": 48046.88,
-  "_expected_status": "auto_approved",
+  "subtotal": 1885.85,
+  "tax_amount": 0.0,
+  "total": 1885.85,
+  "_expected_status": "needs_review",
+  "_planted": "over_po",
   "_layout": "classic",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_004_classic_pdf.pdf"
 }

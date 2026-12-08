@@ -1,0 +1,38 @@
+{
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "BL1098",
+  "invoice_date": "2026-09-03",
+  "due_date": "2026-10-03",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4142",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 12,
+      "unit_price": 320.0,
+      "amount": 3840
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 25,
+      "unit_price": 60000.0,
+      "amount": 1500000
+    }
+  ],
+  "subtotal": 1514190,
+  "tax_amount": 75709.5,
+  "total": 1589899.5,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "compact",
+  "_kind": "scan_png",
+  "_file": "inv_014_compact_scan_png.png"
+}

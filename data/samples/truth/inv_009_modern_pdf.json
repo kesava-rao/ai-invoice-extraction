@@ -1,23 +1,26 @@
 {
-  "vendor_name": "Greenleaf Catering Co.",
-  "vendor_gstin": "32AAPFG6634N1ZX",
-  "invoice_number": "BL1063",
-  "invoice_date": "2026-07-25",
-  "due_date": "2026-08-24",
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "INV-2026-1063",
+  "invoice_date": "2026-02-22",
+  "due_date": null,
   "currency": "INR",
   "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4127",
   "line_items": [
     {
-      "description": "Cloud VM hosting - monthly",
-      "quantity": 1,
-      "unit_price": 12500.0,
-      "amount": 12500
+      "description": "Lunch buffet (per plate)",
+      "quantity": 2,
+      "unit_price": 450.0,
+      "amount": 900
     }
   ],
-  "subtotal": 12500,
-  "tax_amount": 625.0,
-  "total": 14125.0,
-  "_expected_status": "needs_review",
+  "subtotal": 900,
+  "tax_amount": 162.0,
+  "total": 1062.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "modern",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_009_modern_pdf.pdf"
 }

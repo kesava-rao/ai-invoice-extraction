@@ -1,0 +1,32 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "A-1042",
+  "invoice_date": "2026-02-11",
+  "due_date": "2026-03-13",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4118",
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 5,
+      "unit_price": 15999.0,
+      "amount": 79995
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 2,
+      "unit_price": 1800.0,
+      "amount": 3600
+    }
+  ],
+  "subtotal": 83595,
+  "tax_amount": 10031.4,
+  "total": 93626.4,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "compact",
+  "_kind": "pdf",
+  "_file": "inv_006_compact_pdf.pdf"
+}

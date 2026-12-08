@@ -1,0 +1,38 @@
+{
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "KOS/26/1084",
+  "invoice_date": "2026-03-27",
+  "due_date": null,
+  "currency": "USD",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4136",
+  "line_items": [
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 10,
+      "unit_price": 147.06,
+      "amount": 1470.6
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 3,
+      "unit_price": 49.41,
+      "amount": 148.23
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 3,
+      "unit_price": 3.76,
+      "amount": 11.28
+    }
+  ],
+  "subtotal": 1630.11,
+  "tax_amount": 0.0,
+  "total": 1630.11,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "classic",
+  "_kind": "pdf",
+  "_file": "inv_012_classic_pdf.pdf"
+}

@@ -1,0 +1,32 @@
+{
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
+  "invoice_number": "A-1266",
+  "invoice_date": "2026-06-04",
+  "due_date": "2026-07-04",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4214",
+  "line_items": [
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 12,
+      "unit_price": 1800.0,
+      "amount": 21600
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 10,
+      "unit_price": 2500.0,
+      "amount": 25000
+    }
+  ],
+  "subtotal": 46600,
+  "tax_amount": 2330.0,
+  "total": 48930.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "compact",
+  "_kind": "scan_png",
+  "_file": "inv_038_compact_scan_png.png"
+}

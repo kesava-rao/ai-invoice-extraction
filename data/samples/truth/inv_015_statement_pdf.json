@@ -1,23 +1,18 @@
 {
-  "vendor_name": "Greenleaf Catering Co.",
-  "vendor_gstin": "32AAPFG6634N1ZX",
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
   "invoice_number": "KOS/26/1105",
-  "invoice_date": "2026-04-02",
-  "due_date": "2026-05-17",
+  "invoice_date": "2026-08-26",
+  "due_date": "2026-10-10",
   "currency": "INR",
   "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4145",
   "line_items": [
     {
-      "description": "Whiteboard markers (box)",
-      "quantity": 25,
-      "unit_price": 320.0,
-      "amount": 8000
-    },
-    {
-      "description": "On-site support visit",
-      "quantity": 12,
-      "unit_price": 2500.0,
-      "amount": 30000
+      "description": "Security audit service",
+      "quantity": 2,
+      "unit_price": 60000.0,
+      "amount": 120000
     },
     {
       "description": "Laser toner cartridge",
@@ -26,16 +21,24 @@
       "amount": 3450
     },
     {
-      "description": "Printed brochures (per 100)",
+      "description": "Ergonomic office chair",
       "quantity": 2,
-      "unit_price": 1800.0,
-      "amount": 3600
+      "unit_price": 8900.0,
+      "amount": 17800
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 25,
+      "unit_price": 450.0,
+      "amount": 11250
     }
   ],
-  "subtotal": 45050,
-  "tax_amount": 2252.5,
-  "total": 47302.5,
+  "subtotal": 152500,
+  "tax_amount": 27450.0,
+  "total": 179950.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "statement",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_015_statement_pdf.pdf"
 }

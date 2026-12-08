@@ -1,29 +1,44 @@
 {
-  "vendor_name": "Deccan Cloud Services LLP",
-  "vendor_gstin": "36AAJFD9021Q1ZK",
-  "invoice_number": "KOS/26/1161",
-  "invoice_date": "2026-02-27",
-  "due_date": "2026-03-14",
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "A-1161",
+  "invoice_date": "2026-01-10",
+  "due_date": "2026-01-25",
   "currency": "INR",
-  "bill_to": "Sunrise Hospitals",
+  "bill_to": "Orbit Retail Ltd",
+  "po_number": "PO-26-4169",
   "line_items": [
     {
-      "description": "Laser toner cartridge",
-      "quantity": 5,
-      "unit_price": 3450.0,
-      "amount": 17250
+      "description": "On-site support visit",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
     },
     {
-      "description": "Security audit service",
-      "quantity": 5,
-      "unit_price": 60000.0,
-      "amount": 300000
+      "description": "Packing and transport",
+      "quantity": 1,
+      "unit_price": 4200.0,
+      "amount": 4200
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "amount": 1350
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 1,
+      "unit_price": 45000.0,
+      "amount": 45000
     }
   ],
-  "subtotal": 317250,
-  "tax_amount": 15862.5,
-  "total": 333112.5,
+  "subtotal": 53050,
+  "tax_amount": 2652.5,
+  "total": 55702.5,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "statement",
-  "_kind": "scan_pdf"
+  "_kind": "scan_pdf",
+  "_file": "inv_023_statement_scan_pdf.pdf"
 }

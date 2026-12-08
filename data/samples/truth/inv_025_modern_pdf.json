@@ -1,41 +1,38 @@
 {
-  "vendor_name": "Lotus Facility Management",
-  "vendor_gstin": "33AAECL7720B1ZT",
-  "invoice_number": "KOS/26/1175",
-  "invoice_date": "2026-03-04",
-  "due_date": "2026-03-19",
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "INV-2026-1175",
+  "invoice_date": "2026-02-15",
+  "due_date": "2026-04-01",
   "currency": "INR",
-  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4175",
   "line_items": [
     {
-      "description": "A4 copier paper (500 sheets)",
-      "quantity": 5,
-      "unit_price": 280.0,
-      "amount": 1400
-    },
-    {
-      "description": "On-site support visit",
-      "quantity": 2,
-      "unit_price": 2500.0,
-      "amount": 5000
-    },
-    {
-      "description": "Packing and transport",
+      "description": "Laser toner cartridge",
       "quantity": 1,
-      "unit_price": 4200.0,
-      "amount": 4200
+      "unit_price": 3450.0,
+      "amount": 3450
     },
     {
-      "description": "Printed brochures (per 100)",
-      "quantity": 3,
-      "unit_price": 1800.0,
-      "amount": 5400
+      "description": "Lunch buffet (per plate)",
+      "quantity": 5,
+      "unit_price": 450.0,
+      "amount": 2250
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 1,
+      "unit_price": 12500.0,
+      "amount": 12500
     }
   ],
-  "subtotal": 16000,
-  "tax_amount": 800.0,
-  "total": 16750.0,
-  "_expected_status": "needs_review",
+  "subtotal": 18200,
+  "tax_amount": 2184.0,
+  "total": 20384.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "modern",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_025_modern_pdf.pdf"
 }

@@ -1,41 +1,50 @@
 {
-  "vendor_name": "Deccan Cloud Services LLP",
-  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "vendor_name": "Northwind Hardware Traders",
+  "vendor_gstin": "07AAGFN5512H1Z4",
   "invoice_number": "INV-2026-1245",
-  "invoice_date": "2026-04-22",
-  "due_date": null,
+  "invoice_date": "2026-02-09",
+  "due_date": "2026-03-26",
   "currency": "INR",
-  "bill_to": "Riverstone Analytics",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4205",
   "line_items": [
     {
-      "description": "Annual software licence",
-      "quantity": 25,
-      "unit_price": 45000.0,
-      "amount": 1125000
+      "description": "Ergonomic office chair",
+      "quantity": 1,
+      "unit_price": 8900.0,
+      "amount": 8900
     },
     {
-      "description": "Packing and transport",
+      "description": "On-site support visit",
       "quantity": 25,
-      "unit_price": 4200.0,
-      "amount": 105000
+      "unit_price": 2500.0,
+      "amount": 62500
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 1,
+      "unit_price": 45000.0,
+      "amount": 45000
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 25,
+      "unit_price": 450.0,
+      "amount": 11250
     },
     {
       "description": "Security audit service",
-      "quantity": 1,
+      "quantity": 5,
       "unit_price": 60000.0,
-      "amount": 60000
-    },
-    {
-      "description": "Network switch 24-port",
-      "quantity": 3,
-      "unit_price": 15999.0,
-      "amount": 47997
+      "amount": 300000
     }
   ],
-  "subtotal": 1337997,
-  "tax_amount": 160559.64,
-  "total": 1498556.64,
+  "subtotal": 427650,
+  "tax_amount": 76977.0,
+  "total": 504627.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "statement",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_035_statement_pdf.pdf"
 }

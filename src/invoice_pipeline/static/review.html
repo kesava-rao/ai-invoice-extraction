@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice review</title>
+<style>
+  :root {
+    --bg:#f4f5f7; --card:#fff; --line:#e4e7ec; --line2:#d0d5dd; --ink:#101828; --ink2:#344054; --mute:#667085;
+    --acc:#3a56d4; --accbg:#eef2ff;
+    --bad:#b42318; --badbg:#fef3f2; --badline:#fecdca;
+    --ok:#067647; --okbg:#ecfdf3; --okline:#abefc6;
+    --warn:#93370d; --warnbg:#fffaeb; --warnline:#fedf89;
+    --paid:#175cd3; --paidbg:#eff8ff;
+    --r:8px;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg);
+         display:grid; grid-template-rows:56px 1fr; grid-template-columns:300px 1fr 480px; overflow:hidden; }
+  button, input, textarea { font:inherit; color:inherit; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ---- top bar ---- */
+  .top { grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:0 18px;
+         background:var(--ink); color:#fff; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; }
+  .brand .mark { width:28px; height:28px; border-radius:7px; background:var(--acc); display:grid; place-items:center; font-size:13px; }
+  .brand small { font-weight:400; color:#98a2b3; font-size:12px; }
+  .top .spacer { flex:1; }
+  .who { display:flex; align-items:center; gap:8px; color:#98a2b3; font-size:12px; }
+  .who input { width:150px; background:#1d2939; border:1px solid #344054; color:#fff; border-radius:6px; padding:6px 9px; }
+  .who input:focus { outline:2px solid var(--acc); border-color:transparent; }
+  .who input.missing { border-color:#f97066; }
+  .tbtn { display:inline-flex; align-items:center; gap:6px; border-radius:6px; padding:7px 12px; font-weight:600; font-size:13px;
+          cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .tbtn.primary { background:var(--acc); color:#fff; }
+  .tbtn.primary:hover { background:#2f47b5; }
+  .tbtn.ghost { color:#e4e7ec; border-color:#475467; }
+  .tbtn.ghost:hover { background:#1d2939; }
+
+  /* ---- sidebar ---- */
+  aside { background:var(--card); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  nav { padding:12px 10px 6px; display:flex; flex-direction:column; gap:2px; }
+  nav button { display:flex; justify-content:space-between; align-items:center; border:0; background:none; text-align:left;
+               padding:7px 10px; border-radius:6px; cursor:pointer; color:var(--ink2); font-weight:500; }
+  nav button:hover { background:#f2f4f7; }
+  nav button.on { background:var(--accbg); color:var(--acc); }
+  nav .count { font-size:12px; min-width:24px; text-align:center; padding:0 7px; border-radius:999px; background:#f2f4f7; color:var(--mute); }
+  nav button.on .count { background:#fff; color:var(--acc); }
+  nav button.hot .count { background:var(--badbg); color:var(--bad); }
+  .search { margin:6px 12px 10px; }
+  .search input { width:100%; border:1px solid var(--line2); border-radius:6px; padding:7px 10px; }
+  .listhead { padding:6px 16px; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--mute);
+              border-top:1px solid var(--line); }
+  ul { list-style:none; margin:0; padding:0; overflow:auto; flex:1; }
+  li.item { padding:11px 16px; border-top:1px solid var(--line); cursor:pointer; border-left:3px solid transparent; }
+  li.item:hover { background:#f9fafb; }
+  li.item.on { background:var(--accbg); border-left-color:var(--acc); }
+  li .r1 { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  li .r1 .num { flex:none; white-space:nowrap; }
+  li .r1 .v { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  li .r2 { color:var(--mute); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:1px 0 5px; }
+  li .r3 { display:flex; gap:8px; align-items:center; font-size:12px; }
+  li.empty { color:var(--mute); cursor:default; text-align:center; padding:30px 16px; }
+
+  .pill { display:inline-block; font-size:11.5px; font-weight:600; padding:1px 8px; border-radius:999px; background:#f2f4f7; color:var(--ink2); white-space:nowrap; }
+  .pill.needs_review { background:var(--warnbg); color:var(--warn); }
+  .pill.failed, .pill.rejected { background:var(--badbg); color:var(--bad); }
+  .pill.auto_approved, .pill.approved { background:var(--okbg); color:var(--ok); }
+  .pill.paid { background:var(--paidbg); color:var(--paid); }
+  .due { color:var(--mute); } .due.late { color:var(--bad); font-weight:600; }
+
+  /* ---- document viewer ---- */
+  main { display:flex; flex-direction:column; min-height:0; background:#e4e7ec; }
+  .vbar { display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--card); border-bottom:1px solid var(--line); min-height:45px; }
+  .vbar .fname { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vbar .meta { color:var(--mute); font-size:12px; white-space:nowrap; }
+  .vbar .spacer { flex:1; }
+  .ibtn { border:1px solid var(--line2); background:#fff; border-radius:6px; padding:3px 9px; cursor:pointer; color:var(--ink2); font-size:13px; text-decoration:none; }
+  .ibtn:hover { background:#f9fafb; }
+  .pages { flex:1; overflow:auto; padding:22px; }
+  .pages img { display:block; margin:0 auto 18px; background:#fff; box-shadow:0 1px 3px rgba(16,24,40,.12), 0 4px 12px rgba(16,24,40,.08); }
+  .placeholder { height:100%; display:grid; place-items:center; color:var(--mute); text-align:center; }
+
+  /* ---- detail panel ---- */
+  section#panel { background:var(--card); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .phead { padding:16px 20px 14px; border-bottom:1px solid var(--line); }
+  .phead .row1 { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .phead h2 { margin:0; font-size:18px; line-height:1.3; }
+  .phead .sub { color:var(--mute); font-size:13px; margin-top:2px; }
+  .phead .amt { text-align:right; white-space:nowrap; }
+  .phead .amt b { display:block; font-size:20px; }
+  .phead .amt span { font-size:12px; color:var(--mute); }
+  .phead .row2 { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:12px; color:var(--mute); flex-wrap:wrap; }
+  .pbody { flex:1; overflow:auto; padding:6px 20px 24px; }
+  .pfoot { border-top:1px solid var(--line); padding:12px 20px 14px; background:#fcfcfd; box-shadow:0 -4px 10px rgba(16,24,40,.04); }
+
+  h3 { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:20px 0 8px; }
+  .alert { display:flex; gap:10px; padding:10px 12px; border-radius:var(--r); border:1px solid; margin-top:14px; font-size:13px; }
+  .alert .ic { font-weight:700; flex:none; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:11px; color:#fff; margin-top:1px; }
+  .alert ul { overflow:visible; } .alert li { margin:2px 0; }
+  .alert.bad { background:var(--badbg); border-color:var(--badline); color:var(--bad); } .alert.bad .ic { background:var(--bad); }
+  .alert.warn { background:var(--warnbg); border-color:var(--warnline); color:var(--warn); } .alert.warn .ic { background:#dc6803; }
+  .alert.ok { background:var(--okbg); border-color:var(--okline); color:var(--ok); } .alert.ok .ic { background:var(--ok); }
+  .alert.info { background:var(--paidbg); border-color:#b2ddff; color:var(--paid); } .alert.info .ic { background:var(--paid); }
+  .alert strong { display:block; }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  .grid .wide { grid-column:1 / -1; }
+  label { display:block; font-size:12px; font-weight:500; color:var(--ink2); margin-bottom:4px; }
+  input, textarea { width:100%; padding:7px 10px; border:1px solid var(--line2); border-radius:6px; background:#fff; }
+  input:focus, textarea:focus { outline:2px solid #c7d2fe; border-color:var(--acc); }
+  input.changed { border-color:var(--acc); background:#f5f7ff; }
+  input:read-only, textarea:read-only { background:#f9fafb; color:var(--ink2); border-color:var(--line); }
+  input:read-only:focus { outline:none; }
+
+  table.lines { width:100%; border-collapse:collapse; font-size:13px; }
+  table.lines th { text-align:left; font-size:12px; font-weight:500; color:var(--mute); padding:0 3px 5px; }
+  table.lines th.n, table.lines td.n input { text-align:right; }
+  table.lines td { padding:2px 3px; }
+  table.lines td input { padding:5px 7px; }
+  td.x { width:24px; }
+  td.x button { border:0; background:none; color:var(--mute); cursor:pointer; font-size:16px; padding:0 4px; border-radius:4px; }
+  td.x button:hover { color:var(--bad); background:var(--badbg); }
+  .addline { border:0; background:none; color:var(--acc); cursor:pointer; padding:6px 3px; font-size:13px; font-weight:500; }
+
+  .totals { margin:12px 0 0 auto; width:62%; display:grid; grid-template-columns:1fr 130px; gap:6px 10px; align-items:center; font-size:13px; }
+  .totals .k { color:var(--ink2); text-align:right; }
+  .totals input { text-align:right; padding:5px 8px; }
+  .totals .grand { font-weight:700; }
+  .totals .calc { text-align:right; padding-right:9px; color:var(--mute); }
+  .check { grid-column:1 / -1; text-align:right; font-size:12px; }
+  .check.ok { color:var(--ok); } .check.bad { color:var(--bad); font-weight:600; }
+
+  .timeline { list-style:none; margin:0; padding:0; overflow:visible; }
+  .timeline li { position:relative; padding:0 0 12px 20px; font-size:13px; }
+  .timeline li::before { content:""; position:absolute; left:4px; top:6px; width:8px; height:8px; border-radius:50%; background:var(--line2); }
+  .timeline li::after { content:""; position:absolute; left:7.5px; top:16px; bottom:0; width:1px; background:var(--line); }
+  .timeline li:last-child::after { display:none; }
+  .timeline li.dec::before { background:var(--acc); }
+  .timeline .t { color:var(--mute); font-size:12px; }
+  .timeline code { font-family:inherit; background:#f2f4f7; padding:0 4px; border-radius:4px; }
+  .muted { color:var(--mute); font-size:13px; }
+
+  .note-label { display:flex; justify-content:space-between; }
+  .note-label .req { color:var(--bad); font-weight:500; }
+  .actions { display:flex; gap:10px; margin-top:10px; }
+  .btn { border-radius:var(--r); padding:9px 16px; font-weight:600; cursor:pointer; border:1px solid transparent; }
+  .btn.approve { flex:1; background:var(--ok); color:#fff; } .btn.approve:hover { background:#05603a; }
+  .btn.reject { background:#fff; color:var(--bad); border-color:var(--badline); } .btn.reject:hover { background:var(--badbg); }
+  .btn.pay { flex:1; background:var(--acc); color:#fff; } .btn.pay:hover { background:#2f47b5; }
+  .btn:disabled { opacity:.5; cursor:progress; }
+  .final { display:flex; gap:10px; align-items:center; font-size:13px; color:var(--ink2); }
+
+  .toast { position:fixed; top:66px; right:18px; z-index:9; padding:10px 14px; border-radius:var(--r); font-weight:500; font-size:13px;
+           box-shadow:0 8px 24px rgba(16,24,40,.18); transform:translateY(-8px); opacity:0; transition:.18s; pointer-events:none; max-width:420px; }
+  .toast.show { opacity:1; transform:none; }
+  .toast.ok { background:#054f31; color:#fff; } .toast.err { background:#7a271a; color:#fff; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">AP</div>Invoice review <small>accounts payable</small></div>
+  <div class="spacer"></div>
+  <label class="who" for="reviewer" style="margin:0;color:#98a2b3">Reviewer
+    <input id="reviewer" placeholder="Your name" autocomplete="name"></label>
+  <label class="tbtn primary" for="upload" style="margin:0">⭱ Upload invoice</label>
+  <input type="file" id="upload" accept=".pdf,.png,.jpg,.jpeg,.webp" hidden>
+  <a class="tbtn ghost" href="/export/bills.csv" download>⭳ Export bills (CSV)</a>
+</header>
+
+<aside>
+  <nav id="tabs">
+    <button data-s="needs_review" class="on hot">Needs review <span class="count" data-c="needs_review">–</span></button>
+    <button data-s="failed" class="hot">Failed <span class="count" data-c="failed">–</span></button>
+    <button data-s="payables">To pay <span class="count" data-c="payables">–</span></button>
+    <button data-s="paid">Paid <span class="count" data-c="paid">–</span></button>
+    <button data-s="">All invoices <span class="count" data-c="">–</span></button>
+  </nav>
+  <div class="search"><input id="search" placeholder="Search vendor, invoice no., file"></div>
+  <div class="listhead" id="listhead">Needs review</div>
+  <ul id="list"></ul>
+</aside>
+
+<main>
+  <div class="vbar" id="vbar"><span class="meta">No document open</span></div>
+  <div class="pages" id="viewer"><div class="placeholder">Select an invoice from the queue<br>to see the original here.</div></div>
+</main>
+
+<section id="panel">
+  <div class="pbody"><div class="placeholder" style="height:80%">The extracted data and actions appear here.</div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VENDOR_FIELDS = [["vendor_name", "Vendor name", "wide"], ["vendor_gstin", "Vendor GSTIN"], ["bill_to", "Billed to"]];
+const INVOICE_FIELDS = [["invoice_number", "Invoice number"], ["po_number", "PO number"], ["invoice_date", "Invoice date"],
+  ["due_date", "Due date"], ["currency", "Currency"]];
+const NUMERIC = new Set(["subtotal", "tax_amount", "total", "quantity", "unit_price", "amount"]);
+const NULLABLE = new Set(["vendor_gstin", "due_date", "bill_to", "po_number"]);
+const PAYABLE = new Set(["approved", "auto_approved"]);
+const LABELS = { needs_review: "Needs review", failed: "Failed", payables: "To pay", paid: "Paid", "": "All invoices",
+  auto_approved: "Auto-approved", approved: "Approved", rejected: "Rejected" };
+let status = "needs_review", current = null, rows = [], zoom = 1;
+
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === false) continue;
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n[k] = v; else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined) n.append(k instanceof Node ? k : document.createTextNode(k));
+  return n;
+};
+const $ = id => document.getElementById(id);
+const api = async (url, opts) => {
+  const r = await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail ?? body));
+  return body;
+};
+const money = (v, cur) => v === null || v === undefined || isNaN(v) ? "—" :
+  (cur ? cur + " " : "") + Number(v).toLocaleString(cur === "INR" ? "en-IN" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const label = s => LABELS[s] ?? s.replace("_", " ");
+
+let toastTimer;
+function toast(text, kind = "ok") {
+  const t = $("toast");
+  t.textContent = text; t.className = `toast ${kind} show`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), kind === "err" ? 6000 : 2600);
+}
+
+function dueText(d) {
+  if (d === null || d === undefined) return "no due date";
+  if (d < 0) return `overdue ${-d} day${d === -1 ? "" : "s"}`;
+  return d === 0 ? "due today" : `due in ${d} day${d === 1 ? "" : "s"}`;
+}
+
+/* ---------- queue ---------- */
+async function loadList(selectId) {
+  const all = await api("/invoices");
+  const counts = { "": all.length, payables: 0 };
+  for (const r of all) { counts[r.status] = (counts[r.status] || 0) + 1; if (PAYABLE.has(r.status)) counts.payables++; }
+  document.querySelectorAll("[data-c]").forEach(c => c.textContent = counts[c.dataset.c] || 0);
+  // "To pay" has its own endpoint: approved and unpaid, soonest due first, with days to due.
+  rows = status === "payables" ? await api("/payables") : all.filter(r => !status || r.status === status);
+  $("listhead").textContent = `${label(status)} · ${rows.length}`;
+  renderList();
+  if (selectId) open(selectId);
+}
+
+function renderList() {
+  const q = $("search").value.trim().toLowerCase();
+  const shown = rows.filter(r => !q || [r.file, r.invoice?.vendor_name, r.invoice?.invoice_number].join(" ").toLowerCase().includes(q));
+  $("list").replaceChildren(...shown.map(r => el("li", { class: "item" + (current?.id === r.id ? " on" : ""), onclick: () => open(r.id) },
+    el("div", { class: "r1" }, el("span", { class: "v" }, r.invoice?.vendor_name || "Unreadable document"),
+      el("span", { class: "num" }, r.invoice ? money(r.invoice.total, r.invoice.currency) : "")),
+    el("div", { class: "r2" }, r.invoice ? `${r.invoice.invoice_number} · ${r.file}` : r.file),
+    el("div", { class: "r3" }, el("span", { class: "pill " + r.status }, label(r.status)),
+      r.days_to_due !== undefined ? el("span", { class: "due" + (r.overdue ? " late" : "") }, dueText(r.days_to_due))
+        : r.issues?.length ? el("span", { class: "due" }, `${r.issues.length} issue${r.issues.length > 1 ? "s" : ""}`) : null))));
+  if (!shown.length) $("list").append(el("li", { class: "empty" }, q ? "No matches." : "Nothing here. All caught up."));
+}
+
+/* ---------- document viewer ---------- */
+function renderViewer() {
+  const r = current;
+  $("vbar").replaceChildren(
+    el("span", { class: "fname" }, r.file),
+    el("span", { class: "meta" }, `${r.pages} page${r.pages === 1 ? "" : "s"}`),
+    el("span", { class: "spacer" }),
+    el("button", { class: "ibtn", title: "Zoom out", onclick: () => setZoom(zoom - 0.15) }, "−"),
+    el("span", { class: "meta num", id: "zoomlbl" }, Math.round(zoom * 100) + "%"),
+    el("button", { class: "ibtn", title: "Zoom in", onclick: () => setZoom(zoom + 0.15) }, "+"),
+    el("a", { class: "ibtn", href: `/invoices/${r.id}/file`, target: "_blank", rel: "noopener" }, "Open original"));
+  const pages = Array.from({ length: r.pages }, (_, k) =>
+    el("img", { src: `/invoices/${r.id}/page/${k + 1}`, alt: `Invoice page ${k + 1}` }));
+  $("viewer").replaceChildren(...(pages.length ? pages : [el("div", { class: "placeholder" }, "The original file was not kept.")]));
+  setZoom(zoom);
+}
+function setZoom(z) {
+  zoom = Math.min(2, Math.max(0.5, z));
+  document.querySelectorAll("#viewer img").forEach(i => i.style.width = `min(${Math.round(zoom * 100)}%, ${Math.round(zoom * 860)}px)`);
+  if ($("zoomlbl")) $("zoomlbl").textContent = Math.round(zoom * 100) + "%";
+}
+
+/* ---------- detail panel ---------- */
+async function open(id) {
+  current = await api("/invoices/" + id);
+  history.replaceState(null, "", "#" + id);
+  renderList();
+  renderViewer();
+  renderPanel();
+}
+
+function field(key, text, value, extra = "") {
+  const i = el("input", { value: value ?? "", "data-k": key, class: "f", id: "f_" + key });
+  i.dataset.orig = value ?? "";
+  i.oninput = () => { i.classList.toggle("changed", i.value !== i.dataset.orig); recalc(); };
+  return el("div", { class: extra }, el("label", { for: "f_" + key }, text), i);
+}
+
+function lineRow(it = {}) {
+  const cell = (k, v, n) => {
+    const i = el("input", { value: v ?? "", "data-k": k, "aria-label": k });
+    i.dataset.orig = v ?? "";
+    i.oninput = () => { i.classList.toggle("changed", i.value !== i.dataset.orig); recalc(); };
+    return el("td", { class: n ? "n" : "" }, i);
+  };
+  return el("tr", {}, cell("description", it.description), cell("quantity", it.quantity, 1), cell("unit_price", it.unit_price, 1),
+    cell("amount", it.amount, 1),
+    el("td", { class: "x" }, el("button", { title: "Remove line", onclick: e => { e.target.closest("tr").remove(); recalc(); } }, "×")));
+}
+
+const parse = (k, raw) => {
+  const v = String(raw).trim();
+  if (NUMERIC.has(k)) return v === "" ? null : Number(v.replace(/,/g, ""));
+  return v === "" && NULLABLE.has(k) ? null : v;
+};
+function readForm() {
+  const inv = {};
+  document.querySelectorAll("#panel input.f").forEach(i => inv[i.dataset.k] = parse(i.dataset.k, i.value));
+  inv.line_items = [...document.querySelectorAll("#lines tbody tr")].map(tr => {
+    const it = {};
+    tr.querySelectorAll("input").forEach(i => it[i.dataset.k] = parse(i.dataset.k, i.value));
+    return it;
+  });
+  return inv;
+}
+
+// Live arithmetic check while the reviewer edits; the server re-checks everything on approve.
+function recalc() {
+  const box = $("calc"); if (!box) return;
+  const inv = readForm(), cur = inv.currency;
+  const lines = inv.line_items.reduce((s, it) => s + (Number(it.amount) || 0), 0);
+  const close = (a, b) => Math.abs(a - b) <= 0.02;
+  const badLine = inv.line_items.some(it => it.quantity != null && it.unit_price != null && it.amount != null
+                                            && !close(it.quantity * it.unit_price, it.amount));
+  $("linesum").textContent = money(lines, cur);
+  const problems = [];
+  if (badLine) problems.push("a line's qty × rate ≠ amount");
+  if (inv.subtotal != null && !close(lines, inv.subtotal)) problems.push("lines ≠ subtotal");
+  if (inv.subtotal != null && inv.total != null && !close(inv.subtotal + (inv.tax_amount || 0), inv.total)) problems.push("subtotal + tax ≠ total");
+  box.className = "check " + (problems.length ? "bad" : "ok");
+  box.textContent = problems.length ? "✕ " + problems.join(" · ") : "✓ Arithmetic adds up";
+}
+
+function reviewerName() {
+  const who = $("reviewer"), name = who.value.trim();
+  if (!name) { who.classList.add("missing"); who.focus(); toast("Enter your name in the Reviewer box (top right) first.", "err"); return null; }
+  who.classList.remove("missing"); localStorage.setItem("reviewer", name);
+  return name;
+}
+
+async function act(btn, fn, okText) {
+  document.querySelectorAll(".pfoot button").forEach(b => b.disabled = true);
+  try { await fn(); toast(okText); await loadList(); await open(current.id); }
+  catch (e) { toast(e.message, "err"); }
+  finally { document.querySelectorAll(".pfoot button").forEach(b => b.disabled = false); }
+}
+
+function decide(decision, btn) {
+  const reviewer = reviewerName(); if (!reviewer) return;
+  if (decision === "reject" && !confirm("Reject this invoice? It will not be paid.")) return;
+  act(btn, () => api(`/invoices/${current.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" },
+    // A rejected invoice is never paid, so its fields are not saved (and need not be valid).
+    body: JSON.stringify({ decision, reviewer, invoice: decision === "approve" ? readForm() : null, note: $("note").value }) }),
+    decision === "approve" ? "Invoice approved. It is now in To pay." : "Invoice rejected.");
+}
+
+function markPaid(btn) {
+  const reviewer = reviewerName(); if (!reviewer) return;
+  act(btn, () => api(`/invoices/${current.id}/paid`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reviewer, payment_ref: $("payref").value, paid_on: $("paidon").value || null }) }), "Marked as paid.");
+}
+
+function footer(r) {
+  if (r.status === "needs_review" || r.status === "failed") {
+    // A failed read is not an open issue: the checks run again on what the reviewer types.
+    const open = r.status === "failed" ? 0 : r.issues.length;
+    return [
+      el("div", { class: "note-label" }, el("label", { for: "note" }, "Review note"),
+        open ? el("span", { class: "req", style: "font-size:12px" }, `Required to approve with ${open} open issue${open > 1 ? "s" : ""}`) : null),
+      el("textarea", { id: "note", rows: 2, placeholder: open ? "Why is it OK to pay despite the issue? e.g. \"Rahul approved the extra freight\"" : "Optional" }),
+      el("div", { class: "actions" },
+        el("button", { class: "btn reject", onclick: e => decide("reject", e.target) }, "Reject"),
+        el("button", { class: "btn approve", onclick: e => decide("approve", e.target) }, open ? "Approve with note" : "Approve"))];
+  }
+  if (PAYABLE.has(r.status)) {
+    const today = new Date().toISOString().slice(0, 10);
+    return [
+      el("div", { class: "grid" },
+        el("div", {}, el("label", { for: "payref" }, "Payment reference"), el("input", { id: "payref", placeholder: "Bank UTR or cheque no." })),
+        el("div", {}, el("label", { for: "paidon" }, "Paid on"), el("input", { id: "paidon", type: "date", value: today }))),
+      el("div", { class: "actions" }, el("button", { class: "btn pay", onclick: e => markPaid(e.target) }, "Mark as paid"))];
+  }
+  if (r.status === "paid") return [el("div", { class: "final" }, el("span", { class: "pill paid" }, "Paid"),
+    `on ${r.paid_on} · ref ${r.payment_ref}`)];
+  return [el("div", { class: "final" }, el("span", { class: "pill rejected" }, "Rejected"),
+    `by ${r.reviewed_by ?? "—"}${r.reviewed_at ? " on " + r.reviewed_at.slice(0, 10) : ""}. It will not be paid.`)];
+}
+
+function statusAlert(r) {
+  const out = [];
+  if (r.issues.length) out.push(el("div", { class: "alert bad" }, el("span", { class: "ic" }, "!"),
+    el("div", {}, el("strong", {}, r.status === "failed" ? "Could not read this document"
+        : r.issues.length === 1 ? `1 issue ${r.status === "needs_review" ? "blocked auto-approval" : "was overridden by the reviewer"}`
+          : `${r.issues.length} issues ${r.status === "needs_review" ? "blocked auto-approval" : "were overridden by the reviewer"}`),
+      el("ul", { style: "margin:4px 0 0;padding-left:16px;list-style:disc" }, r.issues.map(t => el("li", {}, t))))));
+  else if (r.status !== "failed") out.push(el("div", { class: "alert ok" }, el("span", { class: "ic" }, "✓"),
+    el("div", {}, el("strong", {}, "All checks passed"), "Arithmetic, dates, GSTIN, duplicates and purchase order.")));
+  if (r.status === "failed") out.push(el("div", { class: "alert info" }, el("span", { class: "ic" }, "i"),
+    el("div", {}, "Type the fields from the document on the left, then approve. The checks run again on what you enter.")));
+  if (r.notes.length) out.push(el("div", { class: "alert warn" }, el("span", { class: "ic" }, "i"),
+    el("div", {}, r.notes.map(t => el("div", {}, t)))));
+  return out;
+}
+
+async function renderPanel() {
+  const r = current, inv = r.invoice || {}, cur = inv.currency;
+  const editable = r.status === "needs_review" || r.status === "failed";
+  const model = r.attempts.length ? `${r.attempts.map(a => a.model).join(" → ")} · $${r.cost_usd.toFixed(4)}` : `read by ${r.extractor}`;
+  const dueBits = r.days_to_due !== undefined ? dueText(r.days_to_due) : null;
+
+  $("panel").replaceChildren(
+    el("div", { class: "phead" },
+      el("div", { class: "row1" },
+        el("div", {}, el("h2", {}, inv.vendor_name || "Unreadable document"),
+          el("div", { class: "sub" }, [inv.invoice_number && `Invoice ${inv.invoice_number}`, inv.po_number && inv.po_number,
+            inv.due_date && `due ${inv.due_date}`].filter(Boolean).join(" · ") || r.file)),
+        inv.total != null ? el("div", { class: "amt" }, el("b", { class: "num" }, money(inv.total, cur)), el("span", {}, "invoice total")) : null),
+      el("div", { class: "row2" }, el("span", { class: "pill " + r.status }, label(r.status)), dueBits, el("span", {}, "·"), model)),
+    el("div", { class: "pbody" },
+      ...statusAlert(r),
+      el("h3", {}, "Vendor"),
+      el("div", { class: "grid" }, VENDOR_FIELDS.map(([k, t, w]) => field(k, t, inv[k], w))),
+      el("h3", {}, "Invoice"),
+      el("div", { class: "grid" }, INVOICE_FIELDS.map(([k, t]) => field(k, t, inv[k]))),
+      el("h3", {}, "Line items"),
+      el("table", { class: "lines", id: "lines" },
+        el("thead", {}, el("tr", {}, el("th", { style: "width:46%" }, "Description"), el("th", { class: "n" }, "Qty"),
+          el("th", { class: "n" }, "Rate"), el("th", { class: "n" }, "Amount"), el("th", {}))),
+        el("tbody", {}, (inv.line_items?.length ? inv.line_items : editable ? [{}] : []).map(lineRow))),
+      editable ? el("button", { class: "addline", onclick: () => { $("lines").tBodies[0].append(lineRow()); recalc(); } }, "+ Add line") : null,
+      el("div", { class: "totals" },
+        el("span", { class: "k" }, "Sum of lines"), el("span", { class: "calc num", id: "linesum" }, "—"),
+        el("label", { class: "k", for: "f_subtotal", style: "margin:0" }, "Subtotal"), fieldInput("subtotal", inv.subtotal),
+        el("label", { class: "k", for: "f_tax_amount", style: "margin:0" }, "Tax"), fieldInput("tax_amount", inv.tax_amount),
+        el("label", { class: "k grand", for: "f_total", style: "margin:0" }, "Total"), fieldInput("total", inv.total),
+        el("div", { class: "check", id: "calc" })),
+      el("h3", {}, "Activity"),
+      el("ul", { class: "timeline", id: "audit" }, el("li", { class: "muted" }, "Loading…"))),
+    el("div", { class: "pfoot" }, footer(r)));
+
+  if (!editable) {
+    document.querySelectorAll(".pbody input").forEach(i => i.readOnly = true);
+    document.querySelectorAll(".pbody td.x").forEach(td => td.replaceChildren());
+  }
+  recalc();
+
+  const log = await api(`/invoices/${r.id}/audit`);
+  const when = a => a.at.slice(0, 16).replace("T", " ");
+  $("audit").replaceChildren(
+    el("li", {}, el("div", {}, `Received; read by ${r.attempts.length ? r.attempts.map(a => a.model).join(" → ") : r.extractor}`),
+      el("div", { class: "t" }, (r.created_at || "").slice(0, 16).replace("T", " "))),
+    ...log.map(a => el("li", { class: a.field ? "" : "dec" },
+      a.field ? el("div", {}, `${a.reviewer} changed `, el("code", {}, a.field), `: ${a.old_value ?? "empty"} → ${a.new_value ?? "empty"}`)
+              : el("div", {}, el("b", {}, a.reviewer), ` ${a.action === "paid" ? "marked it paid" : a.action}`, a.note ? `: “${a.note}”` : ""),
+      el("div", { class: "t" }, when(a)))));
+}
+
+function fieldInput(key, value) {
+  const i = el("input", { value: value ?? "", "data-k": key, class: "f num", id: "f_" + key });
+  i.dataset.orig = value ?? "";
+  i.oninput = () => { i.classList.toggle("changed", i.value !== i.dataset.orig); recalc(); };
+  return i;
+}
+
+/* ---------- wiring ---------- */
+$("reviewer").value = localStorage.getItem("reviewer") || "";
+$("reviewer").oninput = e => { e.target.classList.remove("missing"); localStorage.setItem("reviewer", e.target.value.trim()); };
+$("search").oninput = renderList;
+$("tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  status = b.dataset.s;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  loadList();
+};
+$("upload").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const fd = new FormData(); fd.append("file", f);
+  toast(`Reading ${f.name}…`);
+  try {
+    const r = await api("/invoices", { method: "POST", body: fd });
+    toast(r.duplicate_file ? "This exact file was already uploaded. Showing the earlier result." : `Read ${f.name}: ${label(r.status)}`);
+    await loadList(r.id);
+  } catch (err) { toast(err.message, "err"); }
+  e.target.value = "";
+};
+// ?tab=payables opens a queue; /#12 opens invoice 12 directly
+const startTab = new URLSearchParams(location.search).get("tab");
+if (startTab !== null && document.querySelector(`#tabs [data-s="${CSS.escape(startTab)}"]`)) {
+  status = startTab;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.s === status));
+}
+loadList(Number(location.hash.slice(1)) || undefined);
+</script>
+</body>
+</html>

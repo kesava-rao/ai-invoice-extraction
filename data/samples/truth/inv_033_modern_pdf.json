@@ -1,23 +1,50 @@
 {
-  "vendor_name": "Deccan Cloud Services LLP",
-  "vendor_gstin": "36AAJFD9021Q1ZK",
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
   "invoice_number": "INV-2026-1231",
-  "invoice_date": "2026-09-27",
-  "due_date": null,
+  "invoice_date": "2026-08-20",
+  "due_date": "2026-09-04",
   "currency": "INR",
-  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4199",
   "line_items": [
     {
-      "description": "Security audit service",
+      "description": "A4 copier paper (500 sheets)",
       "quantity": 25,
+      "unit_price": 280.0,
+      "amount": 7000
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 5,
+      "unit_price": 320.0,
+      "amount": 1600
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
       "unit_price": 60000.0,
-      "amount": 1500000
+      "amount": 60000
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 25,
+      "unit_price": 4200.0,
+      "amount": 105000
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 1,
+      "unit_price": 12500.0,
+      "amount": 12500
     }
   ],
-  "subtotal": 1500000,
-  "tax_amount": 180000.0,
-  "total": 1680000.0,
+  "subtotal": 186100,
+  "tax_amount": 33498.0,
+  "total": 219598.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "modern",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_033_modern_pdf.pdf"
 }

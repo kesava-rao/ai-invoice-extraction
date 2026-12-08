@@ -1,41 +1,32 @@
 {
-  "vendor_name": "Greenleaf Catering Co.",
-  "vendor_gstin": "32AAPFG6634N1ZX",
-  "invoice_number": "A-1238",
-  "invoice_date": "2026-09-10",
-  "due_date": "2026-09-25",
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "INV-2026-1238",
+  "invoice_date": "2026-05-01",
+  "due_date": "2026-06-15",
   "currency": "INR",
-  "bill_to": "Riverstone Analytics",
+  "bill_to": "Orbit Retail Ltd",
+  "po_number": "PO-26-4202",
   "line_items": [
     {
-      "description": "Laser toner cartridge",
-      "quantity": 3,
-      "unit_price": 3450.0,
-      "amount": 10350
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 25,
+      "unit_price": 12500.0,
+      "amount": 312500
     },
     {
-      "description": "Network switch 24-port",
-      "quantity": 1,
-      "unit_price": 15999.0,
-      "amount": 15999
-    },
-    {
-      "description": "Annual software licence",
-      "quantity": 2,
-      "unit_price": 45000.0,
-      "amount": 90000
-    },
-    {
-      "description": "A4 copier paper (500 sheets)",
-      "quantity": 10,
-      "unit_price": 280.0,
-      "amount": 2800
+      "description": "Whiteboard markers (box)",
+      "quantity": 25,
+      "unit_price": 320.0,
+      "amount": 8000
     }
   ],
-  "subtotal": 119149,
-  "tax_amount": 14297.88,
-  "total": 133446.88,
+  "subtotal": 320500,
+  "tax_amount": 38460.0,
+  "total": 358960.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "compact",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_034_compact_pdf.pdf"
 }

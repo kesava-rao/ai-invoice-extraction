@@ -1,0 +1,50 @@
+{
+  "vendor_name": "Northwind Hardware Traders",
+  "vendor_gstin": "07AAGFN5512H1Z4",
+  "invoice_number": "BL1259",
+  "invoice_date": "2026-02-08",
+  "due_date": "2026-02-23",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4211",
+  "line_items": [
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 2,
+      "unit_price": 3450.0,
+      "amount": 6900
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 5,
+      "unit_price": 8900.0,
+      "amount": 44500
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 1,
+      "unit_price": 4200.0,
+      "amount": 4200
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 10,
+      "unit_price": 45000.0,
+      "amount": 450000
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 3,
+      "unit_price": 2500.0,
+      "amount": 7500
+    }
+  ],
+  "subtotal": 513100,
+  "tax_amount": 61572.0,
+  "total": 574672.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "modern",
+  "_kind": "scan_pdf",
+  "_file": "inv_037_modern_scan_pdf.pdf"
+}

@@ -1,0 +1,38 @@
+{
+  "vendor_name": "Anand Logistics & Movers",
+  "vendor_gstin": "24AARFA1209C1Z1",
+  "invoice_number": "BL1070",
+  "invoice_date": "2026-03-18",
+  "due_date": "2026-04-17",
+  "currency": "INR",
+  "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4130",
+  "line_items": [
+    {
+      "description": "On-site support visit",
+      "quantity": 25,
+      "unit_price": 2500.0,
+      "amount": 62500
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 1,
+      "unit_price": 450.0,
+      "amount": 450
+    },
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    }
+  ],
+  "subtotal": 122950,
+  "tax_amount": 14754.0,
+  "total": 138704.0,
+  "_expected_status": "needs_review",
+  "_planted": "vendor_arithmetic",
+  "_layout": "compact",
+  "_kind": "scan_pdf",
+  "_file": "inv_010_compact_scan_pdf.pdf"
+}

@@ -1,0 +1,230 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "KOS/26/1294",
+  "invoice_date": "2026-08-02",
+  "due_date": "2026-09-16",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4226",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box) - lot 1",
+      "quantity": 12,
+      "unit_price": 320.0,
+      "amount": 3840
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 2",
+      "quantity": 1,
+      "unit_price": 280.0,
+      "amount": 280
+    },
+    {
+      "description": "Network switch 24-port - lot 3",
+      "quantity": 1,
+      "unit_price": 15999.0,
+      "amount": 15999
+    },
+    {
+      "description": "Security audit service - lot 4",
+      "quantity": 25,
+      "unit_price": 60000.0,
+      "amount": 1500000
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 5",
+      "quantity": 3,
+      "unit_price": 280.0,
+      "amount": 840
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 6",
+      "quantity": 10,
+      "unit_price": 280.0,
+      "amount": 2800
+    },
+    {
+      "description": "Network switch 24-port - lot 7",
+      "quantity": 25,
+      "unit_price": 15999.0,
+      "amount": 399975
+    },
+    {
+      "description": "Annual software licence - lot 8",
+      "quantity": 3,
+      "unit_price": 45000.0,
+      "amount": 135000
+    },
+    {
+      "description": "Packing and transport - lot 9",
+      "quantity": 10,
+      "unit_price": 4200.0,
+      "amount": 42000
+    },
+    {
+      "description": "Ergonomic office chair - lot 10",
+      "quantity": 10,
+      "unit_price": 8900.0,
+      "amount": 89000
+    },
+    {
+      "description": "On-site support visit - lot 11",
+      "quantity": 25,
+      "unit_price": 2500.0,
+      "amount": 62500
+    },
+    {
+      "description": "Packing and transport - lot 12",
+      "quantity": 1,
+      "unit_price": 4200.0,
+      "amount": 4200
+    },
+    {
+      "description": "Cloud VM hosting - monthly - lot 13",
+      "quantity": 12,
+      "unit_price": 12500.0,
+      "amount": 150000
+    },
+    {
+      "description": "Laser toner cartridge - lot 14",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 15",
+      "quantity": 12,
+      "unit_price": 280.0,
+      "amount": 3360
+    },
+    {
+      "description": "Laser toner cartridge - lot 16",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "Ergonomic office chair - lot 17",
+      "quantity": 12,
+      "unit_price": 8900.0,
+      "amount": 106800
+    },
+    {
+      "description": "Network switch 24-port - lot 18",
+      "quantity": 1,
+      "unit_price": 15999.0,
+      "amount": 15999
+    },
+    {
+      "description": "Printed brochures (per 100) - lot 19",
+      "quantity": 25,
+      "unit_price": 1800.0,
+      "amount": 45000
+    },
+    {
+      "description": "On-site support visit - lot 20",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
+    },
+    {
+      "description": "Cloud VM hosting - monthly - lot 21",
+      "quantity": 1,
+      "unit_price": 12500.0,
+      "amount": 12500
+    },
+    {
+      "description": "Packing and transport - lot 22",
+      "quantity": 5,
+      "unit_price": 4200.0,
+      "amount": 21000
+    },
+    {
+      "description": "Whiteboard markers (box) - lot 23",
+      "quantity": 3,
+      "unit_price": 320.0,
+      "amount": 960
+    },
+    {
+      "description": "Security audit service - lot 24",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    },
+    {
+      "description": "On-site support visit - lot 25",
+      "quantity": 10,
+      "unit_price": 2500.0,
+      "amount": 25000
+    },
+    {
+      "description": "Laser toner cartridge - lot 26",
+      "quantity": 10,
+      "unit_price": 3450.0,
+      "amount": 34500
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 27",
+      "quantity": 5,
+      "unit_price": 280.0,
+      "amount": 1400
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 28",
+      "quantity": 10,
+      "unit_price": 280.0,
+      "amount": 2800
+    },
+    {
+      "description": "On-site support visit - lot 29",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
+    },
+    {
+      "description": "Whiteboard markers (box) - lot 30",
+      "quantity": 5,
+      "unit_price": 320.0,
+      "amount": 1600
+    },
+    {
+      "description": "Printed brochures (per 100) - lot 31",
+      "quantity": 10,
+      "unit_price": 1800.0,
+      "amount": 18000
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 32",
+      "quantity": 5,
+      "unit_price": 450.0,
+      "amount": 2250
+    },
+    {
+      "description": "Annual software licence - lot 33",
+      "quantity": 5,
+      "unit_price": 45000.0,
+      "amount": 225000
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 34",
+      "quantity": 1,
+      "unit_price": 450.0,
+      "amount": 450
+    },
+    {
+      "description": "Cloud VM hosting - monthly - lot 35",
+      "quantity": 1,
+      "unit_price": 12500.0,
+      "amount": 12500
+    }
+  ],
+  "subtotal": 3014353,
+  "tax_amount": 150717.65,
+  "total": 3165070.65,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "classic",
+  "_kind": "multipage_pdf",
+  "_file": "inv_042_classic_multipage_pdf.pdf"
+}

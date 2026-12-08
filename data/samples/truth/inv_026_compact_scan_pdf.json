@@ -1,0 +1,50 @@
+{
+  "vendor_name": "Saraswati Printing Works",
+  "vendor_gstin": "27ABCPS3388R1Z9",
+  "invoice_number": "KOS/26/1182",
+  "invoice_date": "2026-01-23",
+  "due_date": "2026-03-09",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4178",
+  "line_items": [
+    {
+      "description": "Security audit service",
+      "quantity": 1,
+      "unit_price": 60000.0,
+      "amount": 60000
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 2,
+      "unit_price": 12500.0,
+      "amount": 25000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 5,
+      "unit_price": 8900.0,
+      "amount": 44500
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 5,
+      "unit_price": 45000.0,
+      "amount": 225000
+    }
+  ],
+  "subtotal": 364850,
+  "tax_amount": 65673.0,
+  "total": 430532.0,
+  "_expected_status": "needs_review",
+  "_planted": "vendor_arithmetic",
+  "_layout": "compact",
+  "_kind": "scan_pdf",
+  "_file": "inv_026_compact_scan_pdf.pdf"
+}

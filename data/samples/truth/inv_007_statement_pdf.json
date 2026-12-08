@@ -1,0 +1,32 @@
+{
+  "vendor_name": "Saraswati Printing Works",
+  "vendor_gstin": "27ABCPS3388R1Z9",
+  "invoice_number": "KOS/26/1049",
+  "invoice_date": "2026-03-19",
+  "due_date": "2026-04-03",
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-9907",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 1,
+      "unit_price": 320.0,
+      "amount": 320
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 25,
+      "unit_price": 12500.0,
+      "amount": 312500
+    }
+  ],
+  "subtotal": 312820,
+  "tax_amount": 56307.6,
+  "total": 369127.6,
+  "_expected_status": "needs_review",
+  "_planted": "unknown_po",
+  "_layout": "statement",
+  "_kind": "pdf",
+  "_file": "inv_007_statement_pdf.pdf"
+}

@@ -1,23 +1,50 @@
 {
-  "vendor_name": "Lotus Facility Management",
-  "vendor_gstin": "33AAECL7720B1ZT",
-  "invoice_number": "BL1035",
-  "invoice_date": "2026-08-31",
-  "due_date": "2026-09-30",
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "INV-2026-1035",
+  "invoice_date": "2026-06-08",
+  "due_date": "2026-07-08",
   "currency": "INR",
-  "bill_to": "Orbit Retail Ltd",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4115",
   "line_items": [
     {
-      "description": "A4 copier paper (500 sheets)",
-      "quantity": 5,
-      "unit_price": 280.0,
-      "amount": 1400
+      "description": "Whiteboard markers (box)",
+      "quantity": 1,
+      "unit_price": 320.0,
+      "amount": 320
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 25,
+      "unit_price": 15999.0,
+      "amount": 399975
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 10,
+      "unit_price": 45000.0,
+      "amount": 450000
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 2,
+      "unit_price": 1800.0,
+      "amount": 3600
+    },
+    {
+      "description": "On-site support visit",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
     }
   ],
-  "subtotal": 1400,
-  "tax_amount": 252.0,
-  "total": 1652.0,
-  "_expected_status": "auto_approved",
+  "subtotal": 856395,
+  "tax_amount": 102767.4,
+  "total": 959162.4,
+  "_expected_status": "needs_review",
+  "_planted": "over_po",
   "_layout": "modern",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_005_modern_pdf.pdf"
 }

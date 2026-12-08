@@ -1,0 +1,32 @@
+{
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "KOS/26/1147",
+  "invoice_date": "2026-03-04",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4163",
+  "line_items": [
+    {
+      "description": "Security audit service",
+      "quantity": 10,
+      "unit_price": 60000.0,
+      "amount": 600000
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "quantity": 2,
+      "unit_price": 320.0,
+      "amount": 640
+    }
+  ],
+  "subtotal": 600640,
+  "tax_amount": 72076.8,
+  "total": 672816.8,
+  "_expected_status": "needs_review",
+  "_planted": "vendor_arithmetic",
+  "_layout": "modern",
+  "_kind": "pdf",
+  "_file": "inv_021_modern_pdf.pdf"
+}

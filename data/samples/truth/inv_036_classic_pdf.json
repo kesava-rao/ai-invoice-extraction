@@ -1,0 +1,44 @@
+{
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "INV-2026-1252",
+  "invoice_date": "2026-08-27",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4208",
+  "line_items": [
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "Packing and transport",
+      "quantity": 25,
+      "unit_price": 4200.0,
+      "amount": 105000
+    },
+    {
+      "description": "Cloud VM hosting - monthly",
+      "quantity": 1,
+      "unit_price": 12500.0,
+      "amount": 12500
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 5,
+      "unit_price": 45000.0,
+      "amount": 225000
+    }
+  ],
+  "subtotal": 345950,
+  "tax_amount": 41514.0,
+  "total": 387464.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "classic",
+  "_kind": "pdf",
+  "_file": "inv_036_classic_pdf.pdf"
+}

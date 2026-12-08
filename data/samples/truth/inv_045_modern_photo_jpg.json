@@ -1,0 +1,38 @@
+{
+  "vendor_name": "Brightline Software Inc.",
+  "vendor_gstin": null,
+  "invoice_number": "BL1315",
+  "invoice_date": "2026-07-29",
+  "due_date": "2026-08-13",
+  "currency": "USD",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4235",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1,
+      "unit_price": 104.71,
+      "amount": 104.71
+    },
+    {
+      "description": "Lunch buffet (per plate)",
+      "quantity": 3,
+      "unit_price": 5.29,
+      "amount": 15.87
+    },
+    {
+      "description": "Annual software licence",
+      "quantity": 1,
+      "unit_price": 529.41,
+      "amount": 529.41
+    }
+  ],
+  "subtotal": 649.99,
+  "tax_amount": 0.0,
+  "total": 649.99,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "modern",
+  "_kind": "photo_jpg",
+  "_file": "inv_045_modern_photo_jpg.jpg"
+}

@@ -1,0 +1,248 @@
+{
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "A-1301",
+  "invoice_date": "2026-08-09",
+  "due_date": "2026-08-24",
+  "currency": "INR",
+  "bill_to": "Sunrise Hospitals",
+  "po_number": "PO-26-4229",
+  "line_items": [
+    {
+      "description": "Lunch buffet (per plate) - lot 1",
+      "quantity": 5,
+      "unit_price": 450.0,
+      "amount": 2250
+    },
+    {
+      "description": "Laser toner cartridge - lot 2",
+      "quantity": 5,
+      "unit_price": 3450.0,
+      "amount": 17250
+    },
+    {
+      "description": "On-site support visit - lot 3",
+      "quantity": 5,
+      "unit_price": 2500.0,
+      "amount": 12500
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 4",
+      "quantity": 5,
+      "unit_price": 280.0,
+      "amount": 1400
+    },
+    {
+      "description": "Security audit service - lot 5",
+      "quantity": 10,
+      "unit_price": 60000.0,
+      "amount": 600000
+    },
+    {
+      "description": "Cloud VM hosting - monthly - lot 6",
+      "quantity": 5,
+      "unit_price": 12500.0,
+      "amount": 62500
+    },
+    {
+      "description": "Packing and transport - lot 7",
+      "quantity": 5,
+      "unit_price": 4200.0,
+      "amount": 21000
+    },
+    {
+      "description": "Laser toner cartridge - lot 8",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "Ergonomic office chair - lot 9",
+      "quantity": 25,
+      "unit_price": 8900.0,
+      "amount": 222500
+    },
+    {
+      "description": "Whiteboard markers (box) - lot 10",
+      "quantity": 3,
+      "unit_price": 320.0,
+      "amount": 960
+    },
+    {
+      "description": "On-site support visit - lot 11",
+      "quantity": 2,
+      "unit_price": 2500.0,
+      "amount": 5000
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 12",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "amount": 1350
+    },
+    {
+      "description": "Network switch 24-port - lot 13",
+      "quantity": 3,
+      "unit_price": 15999.0,
+      "amount": 47997
+    },
+    {
+      "description": "Printed brochures (per 100) - lot 14",
+      "quantity": 2,
+      "unit_price": 1800.0,
+      "amount": 3600
+    },
+    {
+      "description": "Annual software licence - lot 15",
+      "quantity": 5,
+      "unit_price": 45000.0,
+      "amount": 225000
+    },
+    {
+      "description": "Laser toner cartridge - lot 16",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "Annual software licence - lot 17",
+      "quantity": 10,
+      "unit_price": 45000.0,
+      "amount": 450000
+    },
+    {
+      "description": "Network switch 24-port - lot 18",
+      "quantity": 1,
+      "unit_price": 15999.0,
+      "amount": 15999
+    },
+    {
+      "description": "On-site support visit - lot 19",
+      "quantity": 12,
+      "unit_price": 2500.0,
+      "amount": 30000
+    },
+    {
+      "description": "Printed brochures (per 100) - lot 20",
+      "quantity": 5,
+      "unit_price": 1800.0,
+      "amount": 9000
+    },
+    {
+      "description": "Laser toner cartridge - lot 21",
+      "quantity": 3,
+      "unit_price": 3450.0,
+      "amount": 10350
+    },
+    {
+      "description": "On-site support visit - lot 22",
+      "quantity": 3,
+      "unit_price": 2500.0,
+      "amount": 7500
+    },
+    {
+      "description": "Laser toner cartridge - lot 23",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "A4 copier paper (500 sheets) - lot 24",
+      "quantity": 25,
+      "unit_price": 280.0,
+      "amount": 7000
+    },
+    {
+      "description": "Network switch 24-port - lot 25",
+      "quantity": 1,
+      "unit_price": 15999.0,
+      "amount": 15999
+    },
+    {
+      "description": "Ergonomic office chair - lot 26",
+      "quantity": 1,
+      "unit_price": 8900.0,
+      "amount": 8900
+    },
+    {
+      "description": "On-site support visit - lot 27",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
+    },
+    {
+      "description": "Security audit service - lot 28",
+      "quantity": 25,
+      "unit_price": 60000.0,
+      "amount": 1500000
+    },
+    {
+      "description": "Security audit service - lot 29",
+      "quantity": 3,
+      "unit_price": 60000.0,
+      "amount": 180000
+    },
+    {
+      "description": "Ergonomic office chair - lot 30",
+      "quantity": 25,
+      "unit_price": 8900.0,
+      "amount": 222500
+    },
+    {
+      "description": "Laser toner cartridge - lot 31",
+      "quantity": 10,
+      "unit_price": 3450.0,
+      "amount": 34500
+    },
+    {
+      "description": "On-site support visit - lot 32",
+      "quantity": 1,
+      "unit_price": 2500.0,
+      "amount": 2500
+    },
+    {
+      "description": "Whiteboard markers (box) - lot 33",
+      "quantity": 5,
+      "unit_price": 320.0,
+      "amount": 1600
+    },
+    {
+      "description": "Ergonomic office chair - lot 34",
+      "quantity": 3,
+      "unit_price": 8900.0,
+      "amount": 26700
+    },
+    {
+      "description": "Printed brochures (per 100) - lot 35",
+      "quantity": 1,
+      "unit_price": 1800.0,
+      "amount": 1800
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 36",
+      "quantity": 1,
+      "unit_price": 450.0,
+      "amount": 450
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 37",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "amount": 1350
+    },
+    {
+      "description": "Lunch buffet (per plate) - lot 38",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "amount": 1350
+    }
+  ],
+  "subtotal": 3777455,
+  "tax_amount": 188872.75,
+  "total": 3966327.75,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "classic",
+  "_kind": "multipage_pdf",
+  "_file": "inv_043_classic_multipage_pdf.pdf"
+}

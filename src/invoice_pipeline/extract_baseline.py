@@ -96,6 +96,8 @@ def extract(doc: Document) -> Invoice:
         "due_date": _date(_find(rf"(?:Due Date:|Payment due|Pay by)\s*{DATE}", text)),
         "currency": "USD" if re.search(r"\bUSD\b", text) else "INR",
         "bill_to": _find(r"(?:Bill To:|Customer:)\s*(.+)", text) or _find(r"Billed to\s*\n(.+)", text),
+        # one label per known layout: "PO No: X", "PO X", "Order Ref X"
+        "po_number": _find(r"(?:PO No:|\bPO\b|Order Ref)\s*([A-Z0-9][A-Z0-9/\-]+)", text, 0),
         "subtotal": _find(rf"(?:Subtotal:\s*\w*|Net amount|Taxable value)\s*{NUM}", text),
         "total": _find(rf"(?:\bTotal:\s*\w*|Amount due \(\w+\)|GRAND TOTAL \w+)\s*{NUM}", text),
     }
@@ -104,6 +106,8 @@ def extract(doc: Document) -> Invoice:
     if missing:
         raise BaselineFailed(f"could not find: {', '.join(missing)}")
 
+    if fields["bill_to"]:  # classic layout prints "Bill To: X ... PO No: Y" on one line
+        fields["bill_to"] = re.split(r"\s+PO No:", fields["bill_to"])[0].strip()
     fields["subtotal"] = _num(fields["subtotal"])
     fields["total"] = _num(fields["total"])
     fields["tax_amount"] = round(sum(_num(t) for t in tax_parts), 2)

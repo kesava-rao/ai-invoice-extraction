@@ -1,41 +1,26 @@
 {
-  "vendor_name": "Greenleaf Catering Co.",
-  "vendor_gstin": "32AAPFG6634N1ZX",
-  "invoice_number": "KOS/26/1189",
-  "invoice_date": "2026-02-24",
-  "due_date": "2026-03-26",
+  "vendor_name": "Lotus Facility Management",
+  "vendor_gstin": "33AAECL7720B1ZT",
+  "invoice_number": "BL1189",
+  "invoice_date": "2026-01-19",
+  "due_date": "2026-02-18",
   "currency": "INR",
   "bill_to": "Riverstone Analytics",
+  "po_number": "PO-26-4181",
   "line_items": [
     {
-      "description": "Whiteboard markers (box)",
-      "quantity": 5,
-      "unit_price": 320.0,
-      "amount": 1600
-    },
-    {
-      "description": "Network switch 24-port",
+      "description": "A4 copier paper (500 sheets)",
       "quantity": 3,
-      "unit_price": 15999.0,
-      "amount": 47997
-    },
-    {
-      "description": "Packing and transport",
-      "quantity": 3,
-      "unit_price": 4200.0,
-      "amount": 12600
-    },
-    {
-      "description": "Printed brochures (per 100)",
-      "quantity": 10,
-      "unit_price": 1800.0,
-      "amount": 18000
+      "unit_price": 280.0,
+      "amount": 840
     }
   ],
-  "subtotal": 80197,
-  "tax_amount": 4009.85,
-  "total": 84206.85,
+  "subtotal": 840,
+  "tax_amount": 151.2,
+  "total": 991.2,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "statement",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_027_statement_pdf.pdf"
 }

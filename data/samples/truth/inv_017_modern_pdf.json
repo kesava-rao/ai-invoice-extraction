@@ -2,34 +2,37 @@
   "vendor_name": "Northwind Hardware Traders",
   "vendor_gstin": "07AAGFN5512H1Z4",
   "invoice_number": "BL1119",
-  "invoice_date": "2026-01-15",
+  "invoice_date": "2026-10-28",
   "due_date": null,
   "currency": "INR",
-  "bill_to": "Riverstone Analytics",
+  "bill_to": "Bluepeak Labs Pvt Ltd",
+  "po_number": "PO-26-4151",
   "line_items": [
     {
-      "description": "Cloud VM hosting - monthly",
-      "quantity": 3,
-      "unit_price": 12500.0,
-      "amount": 37500
-    },
-    {
       "description": "Annual software licence",
-      "quantity": 10,
+      "quantity": 2,
       "unit_price": 45000.0,
-      "amount": 450000
+      "amount": 90000
     },
     {
       "description": "Packing and transport",
-      "quantity": 5,
+      "quantity": 1,
       "unit_price": 4200.0,
-      "amount": 21000
+      "amount": 4200
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 10,
+      "unit_price": 1800.0,
+      "amount": 18000
     }
   ],
-  "subtotal": 508500,
-  "tax_amount": 91530.0,
-  "total": 600030.0,
+  "subtotal": 112200,
+  "tax_amount": 13464.0,
+  "total": 125664.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "modern",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_017_modern_pdf.pdf"
 }

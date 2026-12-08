@@ -1,0 +1,38 @@
+{
+  "vendor_name": "Kaveri Office Supplies Pvt Ltd",
+  "vendor_gstin": "29AAKCK4471M1Z2",
+  "invoice_number": "A-1273",
+  "invoice_date": "2026-05-29",
+  "due_date": null,
+  "currency": "INR",
+  "bill_to": "Orbit Retail Ltd",
+  "po_number": "PO-26-4217",
+  "line_items": [
+    {
+      "description": "On-site support visit",
+      "quantity": 12,
+      "unit_price": 2500.0,
+      "amount": 30000
+    },
+    {
+      "description": "Laser toner cartridge",
+      "quantity": 1,
+      "unit_price": 3450.0,
+      "amount": 3450
+    },
+    {
+      "description": "Printed brochures (per 100)",
+      "quantity": 10,
+      "unit_price": 1800.0,
+      "amount": 18000
+    }
+  ],
+  "subtotal": 51450,
+  "tax_amount": 6174.0,
+  "total": 57624.0,
+  "_expected_status": "auto_approved",
+  "_planted": null,
+  "_layout": "statement",
+  "_kind": "scan_png",
+  "_file": "inv_039_statement_scan_png.png"
+}

@@ -1,41 +1,32 @@
 {
-  "vendor_name": "Anand Logistics & Movers",
-  "vendor_gstin": "24AARFA1209C1Z1",
-  "invoice_number": "BL1154",
-  "invoice_date": "2026-09-21",
-  "due_date": "2026-10-06",
+  "vendor_name": "Greenleaf Catering Co.",
+  "vendor_gstin": "32AAPFG6634N1ZX",
+  "invoice_number": "KOS/26/1154",
+  "invoice_date": "2026-03-25",
+  "due_date": "2026-04-09",
   "currency": "INR",
-  "bill_to": "Sunrise Hospitals",
+  "bill_to": "Orbit Retail Ltd",
+  "po_number": "PO-26-4166",
   "line_items": [
     {
-      "description": "On-site support visit",
-      "quantity": 10,
-      "unit_price": 2500.0,
-      "amount": 25000
+      "description": "Ergonomic office chair",
+      "quantity": 12,
+      "unit_price": 8900.0,
+      "amount": 106800
     },
     {
       "description": "Printed brochures (per 100)",
-      "quantity": 1,
-      "unit_price": 1800.0,
-      "amount": 1800
-    },
-    {
-      "description": "Cloud VM hosting - monthly",
       "quantity": 10,
-      "unit_price": 12500.0,
-      "amount": 125000
-    },
-    {
-      "description": "Security audit service",
-      "quantity": 1,
-      "unit_price": 60000.0,
-      "amount": 60000
+      "unit_price": 1800.0,
+      "amount": 18000
     }
   ],
-  "subtotal": 211800,
-  "tax_amount": 25416.0,
-  "total": 237216.0,
+  "subtotal": 124800,
+  "tax_amount": 14976.0,
+  "total": 139776.0,
   "_expected_status": "auto_approved",
+  "_planted": null,
   "_layout": "compact",
-  "_kind": "pdf"
+  "_kind": "pdf",
+  "_file": "inv_022_compact_pdf.pdf"
 }
